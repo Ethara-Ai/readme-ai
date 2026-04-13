@@ -61,41 +61,7 @@ class RepositoryMetadata:
 
 def _parse_repository_metadata(repo_data: dict) -> RepositoryMetadata:
     """Converts raw repository data from GitHub API into dataclass."""
-    languages = repo_data.get("languages", {})
-    license_info = repo_data.get("license", {}) or {}
-    owner_info = repo_data.get("owner", {}) or {}
-
-    return RepositoryMetadata(
-        name=repo_data.get("name", ""),
-        full_name=repo_data.get("full_name", ""),
-        owner=owner_info.get("login", ""),
-        owner_url=owner_info.get("html_url", ""),
-        description=repo_data.get("description", ""),
-        stars_count=repo_data.get("stargazers_count", 0),
-        forks_count=repo_data.get("forks_count", 0),
-        watchers_count=repo_data.get("watchers_count", 0),
-        open_issues_count=repo_data.get("open_issues_count", 0),
-        default_branch=repo_data.get("default_branch", ""),
-        created_at=repo_data.get("created_at", ""),
-        updated_at=repo_data.get("updated_at", ""),
-        pushed_at=repo_data.get("pushed_at", ""),
-        size_kb=repo_data.get("size", 0),
-        clone_url_http=repo_data.get("clone_url", ""),
-        clone_url_ssh=repo_data.get("ssh_url", ""),
-        contributors_url=repo_data.get("contributors_url"),
-        languages_url=repo_data.get("languages_url", ""),
-        issues_url=repo_data.get("issues_url"),
-        language=repo_data.get("language", ""),
-        languages=list(languages.keys()) if languages else [],
-        topics=repo_data.get("topics", []),
-        has_wiki=repo_data.get("has_wiki", False),
-        has_issues=repo_data.get("has_issues", False),
-        has_projects=repo_data.get("has_projects", False),
-        is_private=repo_data.get("private", False),
-        homepage_url=repo_data.get("homepage", ""),
-        license_name=license_info.get("name", ""),
-        license_url=license_info.get("url", ""),
-    )
+    pass
 
 
 async def _load_data_metadata(
@@ -104,15 +70,7 @@ async def _load_data_metadata(
     **kwargs,
 ) -> dict[str, Any]:
     """Fetches repository metadata from the git host provider."""
-    async with session.get(url, **kwargs) as response:
-        response.raise_for_status()
-        if response.status != 200:
-            raise aiohttp.ClientResponseError(
-                request_info=response.request_info,
-                history=response.history,
-                status=response.status,
-            )
-        return await response.json()
+    pass
 
 
 async def fetch_git_repository_metadata(
@@ -120,16 +78,4 @@ async def fetch_git_repository_metadata(
     repository: str,
 ) -> RepositoryMetadata | None:
     """Retrieves GitHub repository metadata and returns a dataclass."""
-    api_url = GitURL.create(repository).get_api_url()
-
-    if not api_url:
-        return None
-
-    try:
-        metadata = await _load_data_metadata(session, api_url)
-        return _parse_repository_metadata(metadata) if metadata else None
-    except aiohttp.ClientError as exc:
-        _logger.error(
-            f"Client error while fetching repository metadata: {exc}",
-        )
-        return None
+    pass

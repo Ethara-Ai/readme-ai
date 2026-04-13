@@ -29,27 +29,7 @@ class OpenAIHandler(BaseModelHandler):
 
     def _model_settings(self):
         """Handles both OpenAI API and Ollama local deployments."""
-        self.host_name = BaseURLs["OPENAI"].value
-        self.localhost = BaseURLs["OLLAMA"].value
-        self.max_tokens = self.config.llm.tokens
-        self.model = self.config.llm.model
-        self.resource = self.config.llm.resource
-        self.top_p = self.config.llm.top_p
-
-        if self.config.llm.api == LLMProviders.OPENAI.value:
-            self.url = f"{self.host_name}{self.resource}"
-            if os.getenv("OPENAI_API_KEY") is None:
-                raise ValueError("OpenAI API key not set in environment.")
-            self.client = openai.OpenAI()
-
-        elif self.config.llm.api == LLMProviders.OLLAMA.value:
-            self.url = f"{self.localhost}{self.resource}"
-            self.client = openai.OpenAI(
-                base_url=f"{self.localhost}v1",
-                api_key=LLMProviders.OLLAMA.name,
-            )
-
-        self.headers = {"Authorization": f"Bearer {self.client.api_key}"}
+        pass
 
     async def _build_payload(self, prompt: str) -> dict[str, Any]:
         """Build request body for making text generation requests."""

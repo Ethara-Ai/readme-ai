@@ -97,9 +97,7 @@ class HeaderTemplate(BaseModel):
     @computed_field
     def get_template(self) -> str:
         """Fetch the selected header style template."""
-        return self.templates.get(
-            HeaderStyles(self.style), self.templates[HeaderStyles.CLASSIC]
-        )
+        pass
 
     def render(self, header_data: HeaderData) -> str:
         """Render the header template with provided data."""
@@ -130,7 +128,7 @@ class HeaderConfig(BaseModel):
     @property
     def markdown_prefix(self) -> str:
         """Generate markdown header prefix based on level"""
-        return "#" * self.level
+        pass
 
 
 class HeaderRegistry:
@@ -147,22 +145,7 @@ class HeaderRegistry:
 
     def prepare_section_data(self, sections: List[Dict[str, Any]]) -> Dict[str, Any]:
         """Prepare section data with proper hierarchical structure for navigation."""
-        formatted_sections = []
-        for section in sections:
-            formatted_section = {
-                "title": section["title"],
-                "level": 0,
-                "subsections": [],
-            }
-
-            if "subsections" in section:
-                for subsection in section["subsections"]:
-                    formatted_subsection = {"title": subsection["title"], "level": 1}
-                    formatted_section["subsections"].append(formatted_subsection)
-
-            formatted_sections.append(formatted_section)
-
-        return {"sections": formatted_sections}
+        pass
 
     def get_themed_title(self, section: str) -> str:
         """Get themed version of section title with proper formatting."""
@@ -198,18 +181,7 @@ class HeaderRegistry:
         Remove emoji characters from text while preserving the rest of the string.
         Uses regex pattern matching to identify and remove emoji unicode ranges.
         """
-        emoji_pattern = re.compile(
-            r"["
-            r"\U0001f600-\U0001f64f"  # emoticons
-            r"\U0001f300-\U0001f5ff"  # symbols & pictographs
-            r"\U0001f680-\U0001f6ff"  # transport & map symbols
-            r"\U0001f1e0-\U0001f1ff"  # flags (iOS)
-            r"\U00002702-\U000027b0"  # dingbats
-            r"\U000024c2-\U0001f251"
-            r"]+",
-            flags=re.UNICODE,
-        )
-        return emoji_pattern.sub("", text)
+        pass
 
 
 def normalize_section_name(name: str) -> str:

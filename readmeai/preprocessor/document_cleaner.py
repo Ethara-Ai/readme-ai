@@ -89,15 +89,12 @@ class DocumentCleaner:
 
     def _remove_empty_lines(self, code: str) -> str:
         """Remove empty lines and lines with only whitespace."""
-        return "\n".join(line for line in code.splitlines() if line.strip())
+        pass
 
     def _remove_extra_whitespaces(self, code: str) -> str:
         """Remove extra whitespaces within lines while preserving newlines."""
-        lines = code.splitlines()
-        return "\n".join(
-            self._preserve_indent_remove_extra_spaces(line) for line in lines
-        )
+        pass
 
     def _remove_trailing_whitespaces(self, code: str) -> str:
         """Remove trailing whitespaces from each line."""
-        return "\n".join(line.rstrip() for line in code.splitlines())
+        pass

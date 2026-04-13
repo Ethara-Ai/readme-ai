@@ -54,9 +54,7 @@ class SVGBannerSettings(BaseModel):
         """
         Ensures that the width is greater than or equal to the height.
         """
-        if self.width < self.height:
-            raise ValueError("Width must be greater than or equal to height.")
-        return self
+        pass
 
 
 class SVGBannerConfig(BaseModel):
@@ -87,39 +85,4 @@ class SVGBannerGenerator:
 
     def generate_svg(self, title: str) -> str:
         """Generate an SVG banner for the project name and tagline."""
-        c = self.config.settings
-        colors = generate_gradient_colors()
-        svg_content = self.svg_template.format(
-            width=c.width,
-            height=c.height,
-            color1=colors[0],
-            color2=colors[1],
-            color3=colors[2],
-            shadow_dx=c.shadow_dx,
-            shadow_dy=c.shadow_dy,
-            shadow_blur=c.shadow_blur,
-            shadow_opacity=c.shadow_opacity,
-            pattern_size=c.pattern_size,
-            pattern_opacity=c.pattern_opacity,
-            border_radius=c.border_radius,
-            width_08=c.width * 0.08,
-            height_025=c.height * 0.25,
-            height_015=c.height * 0.15,
-            width_92=c.width * 0.92,
-            height_075=c.height * 0.75,
-            height_02=c.height * 0.2,
-            width_2=c.width / 2,
-            height_0125=c.height * 0.125,
-            width_2_plus_height_025=c.width / 2 + c.height * 0.25,
-            width_2_minus_height_025=c.width / 2 - c.height * 0.25,
-            height_0375=c.height * 0.375,
-            font_family=c.font_family,
-            font_size=c.font_size,
-            font_color=c.font_color,
-            subtitle_size=c.subtitle_size,
-            shape_opacity=c.shape_opacity,
-            height_2=c.height / 2,
-            height_0625=c.height * 0.75,
-            title=title,
-        )
-        return svg_content
+        pass

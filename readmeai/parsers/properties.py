@@ -202,18 +202,7 @@ class PropertiesParser(BaseFileParser):
         return sorted(list(dependencies))
 
     def _clean_word(self, word: str) -> str:
-        word = word.lower()
-        word = re.sub(
-            r"^(lib|org|com|net|io|api|sdk|cli|ui|app|service|utils?|helpers?|core|base|impl|test|dev|prod)\.?",
-            "",
-            word,
-        )
-        word = re.sub(
-            r"(version|tool|module|plugin|dependency|lib|framework|platform)s?$",
-            "",
-            word,
-        )
-        return word.strip()
+        pass
 
     def _extract_from_line(self, line: str) -> set[str]:
         extracted = set()
@@ -250,11 +239,7 @@ class PropertiesParser(BaseFileParser):
         return words
 
     def _filter_technologies(self, words: set[str]) -> set[str]:
-        return {
-            word
-            for word in words
-            if word in self.common_tech_keywords or len(word) > 1
-        }
+        pass
 
     def _split_camel_case(self, text: str) -> set[str]:
         words = re.findall(

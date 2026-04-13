@@ -125,18 +125,11 @@ class ThemeRegistry(BaseModel):
 
     def get_theme(self, theme_name: str) -> Theme:
         """Get a theme by name, falling back to default if not found."""
-        return self.themes.get(theme_name, self.themes.get("default"))
+        pass
 
     def list_themes(self) -> List[Dict[str, str]]:
         """List all available themes with their descriptions."""
-        return [
-            {
-                "id": theme_id,
-                "name": theme.name,
-                "description": theme.description,
-            }
-            for theme_id, theme in self.themes.items()
-        ]
+        pass
 
 
 class ThemeManager:
@@ -151,77 +144,11 @@ class ThemeManager:
 
     def _load_themes(self) -> ThemeRegistry:
         """Load all themes from the YAML configuration."""
-        try:
-            theme_path = build_resource_path(
-                file_path="themes/emojis.yaml",
-                module="readmeai.config",
-                submodule="settings",
-            )
-
-            with open(theme_path, encoding="utf-8") as f:
-                theme_data = yaml.safe_load(f)
-
-            themes = {
-                theme_id: Theme(**theme_config)
-                for theme_id, theme_config in theme_data.get("themes", {}).items()
-            }
-
-            return ThemeRegistry(themes=themes)
-
-        except Exception as e:
-            logger.error(f"Error loading themes: {e}")
-            return ThemeRegistry(
-                themes={
-                    "default": Theme(
-                        name="Default Theme",
-                        description="Basic documentation theme without emojis",
-                        sections=[
-                            Section(title="Table of Contents"),
-                            Section(title="Overview"),
-                            Section(title="Features"),
-                            Section(
-                                title="Project Structure",
-                                subsections=[Section(title="Project Index")],
-                            ),
-                            Section(
-                                title="Getting Started",
-                                subsections=[
-                                    Section(title="Prerequisites"),
-                                    Section(title="Installation"),
-                                    Section(title="Usage"),
-                                    Section(title="Testing"),
-                                ],
-                            ),
-                            Section(title="Roadmap"),
-                            Section(title="Contributing"),
-                            Section(title="License"),
-                            Section(title="Acknowledgment"),
-                        ],
-                    )
-                }
-            )
+        pass
 
     def apply_theme_to_headers(self, headers: Dict[str, str]) -> Dict[str, str]:
         """Apply the current theme to a set of section headers."""
-        themed_headers = {}
-
-        for key, value in headers.items():
-            # Handle both direct section names and header keys
-            section_name = self._header_key_to_section(key)
-
-            if not section_name:
-                # If not a header key, try using the key directly as a section name
-                section_name = key
-
-            # Look up the themed version and cache it
-            cache_key = f"header::{section_name}"
-            if cache_key not in self._header_cache:
-                section = self.current_theme.get_section(section_name)
-                self._header_cache[cache_key] = section.title if section else value
-
-            themed_headers[key] = self._header_cache[cache_key]
-
-        return themed_headers
+        pass
 
     def apply_theme_to_section(
         self, section_name: str, subsection_name: str | None = None
@@ -247,31 +174,9 @@ class ThemeManager:
 
     def get_themed_toc(self) -> Dict[str, list]:
         """Generate themed table of contents data."""
-        return {
-            "sections": [
-                {
-                    "title": section.title,
-                    "subsections": [
-                        {"title": sub.title} for sub in (section.subsections or [])
-                    ]
-                    if section.subsections
-                    else None,
-                }
-                for section in self.current_theme.sections
-            ]
-        }
+        pass
 
     @staticmethod
     def _header_key_to_section(key: str) -> str | None:
         """Convert a header key to a section name."""
-        # Special handling for known problematic sections
-        if key.lower() in {"project_index", "acknowledgment"}:
-            return key.replace("_", " ").title()
-
-        if key.endswith("_HEADER"):
-            # Remove _HEADER suffix and convert to title case
-            return " ".join(
-                word.capitalize() for word in key[:-7].lower().replace("_", " ").split()
-            )
-
-        return None
+        pass

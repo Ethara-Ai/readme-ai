@@ -40,12 +40,7 @@ def convert(text: str) -> str:
 
         def nested_format(match) -> str | Any:
             """Handle nested formatting within inline elements."""
-            inner_content = process_inline(match.group(1))
-            if match.re == BOLD_RE:
-                return f"<strong>{inner_content}</strong>"
-            elif match.re == ITALIC_RE:
-                return f"<em>{inner_content}</em>"
-            return match.group(0)
+            pass
 
         content = INLINE_CODE_RE.sub(r"<code>\1</code>", content)
         content = BOLD_RE.sub(nested_format, content)

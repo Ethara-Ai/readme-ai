@@ -21,16 +21,7 @@ def prompt_for_logo(
     value: str | None = None,
 ) -> str:
     """Manage user project logo selection."""
-    if value is None:
-        return DefaultLogos.BLUE.value
-    if value == CustomLogos.CUSTOM.value:
-        return click.prompt("Provide an logo file path or URL")
-    elif value == CustomLogos.LLM.value:
-        return CustomLogos.LLM.value
-    elif value in DefaultLogos.__members__:
-        return DefaultLogos[value].value
-    else:
-        raise click.BadParameter(f"Invalid logo provided: {value}")
+    pass
 
 
 def version_callback(
@@ -39,11 +30,7 @@ def version_callback(
     value: str | None = None,
 ) -> None:
     """Prints the version of readme-ai."""
-    if not value or (ctx and ctx.resilient_parsing):
-        return
-    click.echo(f"readmeai version {__version__}")
-    if ctx is not None:
-        ctx.exit()
+    pass
 
 
 align = click.option(

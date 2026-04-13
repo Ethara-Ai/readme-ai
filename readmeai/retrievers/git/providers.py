@@ -69,78 +69,22 @@ class GitURL(BaseModel):
     @classmethod
     def validate_url(cls, v: HttpUrl) -> HttpUrl:
         """Validates the Git repository URL."""
-        try:
-            parse_git_url(str(v))
-        except ValueError as e:
-            raise ValueError(f"Invalid Git repository URL: {v}") from e
-        return v
+        pass
 
     @model_validator(mode="after")
     def set_attributes(self) -> "GitURL":
         """Sets the Git URL attributes based on the URL."""
-        try:
-            host_domain, host, name, full_name = parse_git_url(str(self.url))
-            object.__setattr__(self, "host_domain", host_domain)
-            object.__setattr__(self, "name", name)
-            object.__setattr__(self, "full_name", full_name)
-            for git_host in GitHost:
-                if git_host.name.lower() == host:
-                    object.__setattr__(self, "host", git_host)
-                    break
-        except ValueError as e:
-            raise ValueError(f"Failed to parse Git URL: {self.url}") from e
-        return self
+        pass
 
     def get_api_url(self) -> str:
         """Return the REST API endpoint URL for a git repository."""
-        if self.host is None or self.host == GitHost.LOCAL:
-            raise ValueError(
-                f"Unsupported Git host or local repository: {self.url}",
-            )
-        if self.full_name:
-            return f"{self.host.api_url}/{self.full_name}"
-        else:
-            raise ValueError("Repository full name is required.")
+        pass
 
     def get_file_url(self, file_path: str) -> str:
         """Return the URL of the file in the remote repository."""
-        if self.host:
-            return self.host.file_url_template.format(
-                full_name=self.full_name,
-                file_path=file_path,
-            )
-        raise ValueError(f"Unsupported Git host: {self.url}")
+        pass
 
 
 def parse_git_url(url: Union[str, Path]) -> tuple[str, str, str, str]:
     """Parse repository URL and return host, full name, and project name."""
-    if isinstance(url, Path) or (isinstance(url, str) and Path(url).is_dir()):
-        host_domain = host = GitHost.LOCAL.name
-        name = Path(url).name
-        full_name = f"{Path(url).parent.name}/{name}"
-    else:
-        try:
-            parsed_url = HttpUrl(url)
-            if parsed_url.scheme not in ["http", "https"]:
-                raise GitURLError(
-                    url,
-                    f"Uknown scheme provided: {parsed_url.scheme}",
-                )
-        except ValueError as e:
-            raise GitURLError(url) from e
-
-        assert parsed_url.host and parsed_url.path, (
-            f"Invalid Git repository URL: {parsed_url}"
-        )
-
-        path_parts = parsed_url.path.strip("/").split("/")
-
-        full_name = "/".join(path_parts[:2])
-
-        host = parsed_url.host.split(".")[0].lower()
-
-        host_domain = parsed_url.host
-
-        name = path_parts[-1]
-
-    return host_domain, host, name, full_name
+    pass

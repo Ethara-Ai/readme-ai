@@ -27,25 +27,7 @@ class GeminiHandler(BaseModelHandler):
         self._model_settings()
 
     def _model_settings(self):
-        if is_available("google.generativeai"):
-            import google.generativeai as genai
-
-            self.model_name = GeminiModels.GEMINI_FLASH.value
-            genai.configure()
-            self.model = genai.GenerativeModel(self.model_name)
-            self.generation_config = genai.types.GenerationConfig(
-                max_output_tokens=self.max_tokens,
-                temperature=self.temperature,
-                top_p=self.top_p,
-            )
-        else:
-            self._logger.error(
-                "Google Generative AI library is not installed in current environment."
-            )
-            raise RuntimeError(
-                """Install the optional dependencies for Gemini:
-                pip install 'readmeai[google-generativeai]'"""
-            )
+        pass
 
     async def _build_payload(self, prompt: str) -> Any:
         """Build request body for making text generation requests."""

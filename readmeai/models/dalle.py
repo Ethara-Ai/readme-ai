@@ -28,11 +28,7 @@ class DalleHandler:
         self._model_settings()
 
     def _model_settings(self) -> None:
-        self.client = openai.AsyncOpenAI()
-        self.model = "dall-e-3"
-        self.size = "1792x1024"
-        self.quality = "standard"
-        self.n = 1
+        pass
 
     async def __aenter__(self):
         self.session = aiohttp.ClientSession()
@@ -94,5 +90,4 @@ class DalleHandler:
 
     async def generate_and_download(self) -> str:
         """Generate and download the image."""
-        image_url = await self._make_request()
-        return await self.download(image_url)
+        pass

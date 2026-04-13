@@ -62,45 +62,28 @@ class DockerComposeParser(BaseFileParser):
 
     def get_service_info(self, service_name: str) -> dict[str, Any]:
         """Get detailed information for a specific service."""
-        return self.compose_data.get("services", {}).get(service_name, {})
+        pass
 
     def get_service_environment(self, service_name: str) -> list[str]:
         """Get the environment variables for a specific service."""
-        service_info = self.get_service_info(service_name)
-        return service_info.get("environment", [])
+        pass
 
     def get_service_ports(self, service_name: str) -> list[str]:
         """Get the ports for a specific service."""
-        service_info = self.get_service_info(service_name)
-        return service_info.get("ports", [])
+        pass
 
     def get_service_command(self, service_name: str) -> str:
         """Get the command for a specific service."""
-        service_info = self.get_service_info(service_name)
-        return service_info.get("command", "")
+        pass
 
     def get_service_networks(self, service_name: str) -> list[str]:
         """Get the networks for a specific service."""
-        service_info = self.get_service_info(service_name)
-        return service_info.get("networks", [])
+        pass
 
     def get_service_image(self, service_name: str) -> str:
         """Get the image used by a specific service."""
-        service_info = self.get_service_info(service_name)
-        return service_info.get("image", "")
+        pass
 
     def get_all_service_details(self) -> list[dict[str, dict[str, Any]]]:
         """Get all metadata for all services."""
-        return [
-            {
-                service_name: {
-                    "image": self.get_service_image(service_name),
-                    "environment": self.get_service_environment(service_name),
-                    "ports": self.get_service_ports(service_name),
-                    "command": self.get_service_command(service_name),
-                    "networks": self.get_service_networks(service_name),
-                    "details": self.get_service_info(service_name),
-                }
-                for service_name in self.get_services()
-            }
-        ]
+        pass

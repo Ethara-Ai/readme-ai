@@ -87,108 +87,46 @@ class MarkdownBuilder:
 
     def _get_themed_headers(self) -> Dict[str, str]:
         """Get themed versions of all section headers."""
-        base_headers = [
-            "Table of Contents",
-            "Introduction",
-            "Overview",
-            "Features",
-            "Project Structure",
-            "Project Index",
-            "Getting Started",
-            "Prerequisites",
-            "Installation",
-            "Usage",
-            "Testing",
-            "Contributing",
-            "Roadmap",
-            "License",
-            "Acknowledgment",
-        ]
-        headers = {}
-        for header in base_headers:
-            themed = self.theme_manager.apply_theme_to_section(header)
-            headers[header] = themed
-            if header.lower() == "acknowledgment":
-                headers["Acknowledgments"] = themed
-            snake_key = header.lower().replace(" ", "_")
-            headers[snake_key] = themed
-        return headers
+        pass
 
     @property
     def header_and_badges(self) -> str:
         """Generate README header section with badges."""
-        return self._build_header()
+        pass
 
     @property
     def table_of_contents(self) -> str:
-        toc_with_theme = self.theme_manager.get_themed_toc()
-        _logger.debug(f"Table of Contents: {toc_with_theme}")
-        return self.toc_template.render(toc_with_theme)
+        pass
 
     @property
     def tree(self) -> str:
         """Generate the project directory tree structure."""
-        project_tree = tree.TreeGenerator(
-            repo_name=self.git.name,
-            root_dir=self.temp_dir,
-            repo_url=self.repo_url,
-            max_depth=self.md.tree_max_depth,
-        ).generate(self.temp_dir)
-        return self.md.directory_structure.format(project_tree)
+        pass
 
     @property
     def file_summaries(self) -> str:
         """Generate formatted tables containing file summaries."""
-        formatted_summaries = tables.format_code_summaries(
-            self.md.placeholder,
-            self.summaries,
-        )
-        return tables.generate_nested_module_tables(
-            formatted_summaries,
-            self.git.full_name,
-            self.repo_url,
-        )
+        pass
 
     @property
     def quickstart_guide(self) -> str:
         """Generate a themed quickstart guide with sections."""
-        quickstart = QuickStartBuilder(self.config_loader, self.repo_context)
-        content = quickstart.build()
-        _logger.info(f"Quickstart (readmeai.generators): {content}")
-        for section in [
-            "Prerequisites",
-            "Installation",
-            "Usage",
-            "Testing",
-        ]:
-            themed_header = self.theme_manager.apply_theme_to_section(
-                "Getting Started",
-                section,
-            )
-            content = content.replace(f"### {section}", f"### {themed_header}")
-
-        return content
+        pass
 
     @property
     def contributing_guide(self) -> str:
         """Generate a themed contributing guide."""
-        return self.md.contribute.format(
-            host=self.git.host,
-            host_domain=self.git.host_domain,
-            full_name=self.git.full_name,
-            repo_name=self.git.name,
-            repo_url=self.repo_url,
-        )
+        pass
 
     @property
     def license(self) -> str:
         """Generate the license section."""
-        return self.md.license.format(self.git.name.capitalize())
+        pass
 
     @property
     def acknowledgment(self) -> str:
         """Generate the acknowledgment section."""
-        return self.md.acknowledgment
+        pass
 
     def build(self) -> str:
         """Assembles each section of the README document in order."""

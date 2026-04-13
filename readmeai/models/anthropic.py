@@ -41,8 +41,7 @@ class AnthropicHandler(BaseModelHandler):
         self._model_settings()
 
     def _model_settings(self):
-        self.client = anthropic.AsyncAnthropic()
-        self.model = AnthropicModels.CLAUDE35_SONNET.value
+        pass
 
     async def _build_payload(self, prompt: str) -> dict[str, Any]:
         """Build request body for making text generation requests."""

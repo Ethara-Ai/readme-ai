@@ -84,24 +84,12 @@ class GitSettings(BaseModel):
     @field_validator("repository")
     def validate_repository(cls, value: Union[str, Path]) -> Union[str, Path]:
         """Validates the repository path or Git URL."""
-        if isinstance(value, Path) or (
-            isinstance(value, str) and Path(value).is_dir() and Path(value).exists()
-        ):
-            return value
-        try:
-            return str(GitURL.create(value).url)
-        except ValueError as exc:
-            raise GitValidationError(
-                f"Invalid Git repository URL or path: {value}",
-            ) from exc
+        pass
 
     @model_validator(mode="after")
     def set_git_attributes(self):
         """Parse and set Git repository attributes."""
-        self.host_domain, self.host, self.name, self.full_name = parse_git_url(
-            str(self.repository)
-        )
-        return self
+        pass
 
 
 class MarkdownSettings(BaseModel):
@@ -164,26 +152,17 @@ class MarkdownSettings(BaseModel):
     @field_validator("badge_color")
     def set_color(cls, value: str) -> str:
         """Format badge color value to hexadecimal."""
-        try:
-            return Color(value).as_hex(format="long").lstrip("#")
-        except ValueError as e:
-            _logger.error(f"Invalid color provided: {value} - {e}")
-            return cls.model_fields["badge_color"].default
+        pass
 
     @field_validator("logo")
     def validate_logo(cls, value) -> str:
         """Validate the logo is not empty or None."""
-        if not value or value in [None, "", DefaultLogos, CustomLogos]:
-            return DefaultLogos.PURPLE.value
-        return value
+        pass
 
     @model_validator(mode="after")
     def validate_emojis(self):
         """Validate the emoji theme is not empty or None."""
-        if self.emojis == EmojiThemes.RANDOM.value:
-            self.emojis = random.choice(list(EmojiThemes))
-            _logger.info(f"Random emoji theme selected: {self.emojis}")
-        return self
+        pass
 
 
 class ModelSettings(BaseModel):
@@ -230,11 +209,11 @@ class ModelSettings(BaseModel):
 
     def get_supported_models(self) -> List[str]:
         """Get a list of supported models for a given LLM API."""
-        return self.supported_models.get(self.api, [])
+        pass
 
     def validate_model(self, model: str) -> bool:
         """Validate if a LLM API supports a given model."""
-        return model in self.get_supported_models()
+        pass
 
 
 class Settings(BaseModel):
@@ -255,52 +234,11 @@ class Settings(BaseModel):
     @model_validator(mode="after")
     def generate_banner(self) -> Self:
         """Generates a banner based on the selected header style."""
-        header_style = self.md.header_style.lower()
-
-        if header_style == HeaderStyles.CONSOLE.value:
-            self.md.logo = ascii.generate_console_banner(self.git.name)
-            self.md.header_style = HeaderStyles.CONSOLE
-            return self
-
-        if header_style == HeaderStyles.ASCII.value:
-            self.md.logo = ascii.generate_banner(self.git.name)
-            self.md.header_style = HeaderStyles.ASCII
-
-        elif header_style == HeaderStyles.ASCII_BOX.value:
-            self.md.logo = ascii.generate_box_banner(self.git.name)
-            self.md.header_style = HeaderStyles.ASCII
-
-        elif header_style == HeaderStyles.BANNER.value:
-            self.md.logo = SVGBannerGenerator(
-                f"config/settings/{self.files.banners}"
-            ).generate_svg(
-                title=self.git.name,
-                # subtitle=self.md.placeholder,
-            )
-            self.md.header_style = HeaderStyles.BANNER
-        elif (
-            header_style
-            in [
-                HeaderStyles.CLASSIC.value,
-                HeaderStyles.COMPACT.value,
-                HeaderStyles.MODERN.value,
-            ]
-            or self.md.logo == CustomLogos.LLM.value
-        ):
-            self._set_header_style(header_style)
-
-        return self
+        pass
 
     def _set_header_style(self, header_style: str) -> None:
         """Helper method to set the header style."""
-        style_map = {
-            HeaderStyles.CLASSIC.value: HeaderStyles.CLASSIC,
-            HeaderStyles.CLEAN.value: HeaderStyles.CLEAN,
-            HeaderStyles.COMPACT.value: HeaderStyles.COMPACT,
-            HeaderStyles.MODERN.value: HeaderStyles.MODERN,
-        }
-        if header_style in style_map:
-            self.md.header_style = style_map[header_style]
+        pass
 
 
 class ConfigLoader:
@@ -320,31 +258,8 @@ class ConfigLoader:
 
     def _load_config(self) -> Settings:
         """Loads the base configuration file."""
-        file_path = build_resource_path(
-            file_path=self.config_file,
-            submodule=self.submodule,
-        )
-        config_dict = self.file_handler.read(file_path)
-        self.config = Settings.model_validate(config_dict)
-        return self.config
+        pass
 
     def _load_settings(self) -> dict[str, dict]:
         """Loads all TOML config files from ./config/settings/*.toml."""
-        settings = self.config.model_dump()
-
-        for key, file_path in settings["files"].items():
-            if file_path.endswith(".toml"):
-                file_path = build_resource_path(file_path=file_path)
-                config_dict = self.file_handler.read(file_path)
-                settings[key] = config_dict
-                setattr(self, key, config_dict)
-                _logger.info(f"Succesfully loaded cofing: {file_path.name}")
-
-        themes_path = build_resource_path(
-            file_path="emojis.yaml", submodule=f"{self.submodule}/themes"
-        )
-        themes_data = self.file_handler.read(themes_path)
-        self.themes = themes_data.get("themes", {})
-        _logger.info(f"Emoji themes loaded: {list(self.themes.keys())}")
-
-        return settings
+        pass

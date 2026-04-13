@@ -5,21 +5,7 @@ import re
 
 def fix_markdown_table_rows(md_table: str) -> str:
     """Format a Markdown table with feature and description columns."""
-    lines = md_table.split("||")
-
-    formatted_md_table = "| Feature | Description |\n|---------|-------------|\n"
-
-    for line in lines[2:]:
-        clean_line = line.strip("|")
-        parts = clean_line.split("|")
-
-        if len(parts) >= 3:
-            feature = parts[1].strip()
-            description = parts[2].strip()
-            formatted_row = f"| {feature} | {description} |\n"
-            formatted_md_table += formatted_row
-
-    return formatted_md_table
+    pass
 
 
 def format_markdown_table(text: str) -> str:
@@ -40,24 +26,7 @@ def format_markdown_table(text: str) -> str:
 
 def process_markdown(text):
     """Remove uneven Markdown syntax while preserving valid formatting."""
-    # Remove extra asterisks at the end of lines
-    text = re.sub(r"\*+$", "", text, flags=re.MULTILINE)
-
-    # Remove unmatched bullets or hyphens at the beginning of lines
-    text = re.sub(r"^[\s]*[-*]\s+", "", text, flags=re.MULTILINE)
-
-    # Preserve valid bold and italic formatting
-    # This regex handles nested bold and italic formatting
-    text = re.sub(
-        r"\*{1,2}(?P<content>[^*\n]+(?:\*{1,2}[^*\n]+\*{1,2}[^*\n]+)*)\*{1,2}",
-        lambda m: m.group(0) if m.group(0).count("*") % 2 == 0 else m.group(0)[1:-1],
-        text,
-    )
-
-    # Remove standalone asterisks or underscores
-    text = re.sub(r"(?<!\*)\*(?!\*)|(?<!_)_(?!_)", "", text)
-
-    return text.strip()
+    pass
 
 
 def process_text(text: str) -> str:

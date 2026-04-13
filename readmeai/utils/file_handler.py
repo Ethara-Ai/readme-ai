@@ -65,51 +65,24 @@ class FileHandler:
     @staticmethod
     def read_html(file_path: Union[str, Path]) -> str:
         """Read the content of an HTML file."""
-        with open(file_path, encoding="utf-8") as file:
-            return file.read()
+        pass
 
     @staticmethod
     @functools.lru_cache(maxsize=100)
     def read_json(file_path: Union[str, Path]) -> dict[str, Any]:
         """Read the content of a JSON file."""
-        with open(file_path, encoding="utf-8") as file:
-            return json.load(file)
+        pass
 
     @staticmethod
     def read_markdown(file_path: Union[str, Path]) -> str:
         """Read the content of a Markdown file."""
-        with open(file_path, encoding="utf-8") as file:
-            return file.read()
+        pass
 
     @staticmethod
     @functools.lru_cache(maxsize=100)
     def read_toml(file_path: Union[str, Path]) -> dict[str, Any]:
         """Read the content of a TOML file."""
-        if is_available("tomllib"):  # pragma: no cover
-            import tomllib
-
-            with open(file_path, "rb") as file:
-                content = tomllib.load(file)
-
-        elif is_available("tomli"):  # pragma: no cover
-            import tomli  # type: ignore
-
-            with open(file_path, "rb") as file:
-                content = tomli.load(file)
-
-        elif is_available("tomlkit"):  # pragma: no cover
-            import tomlkit  # type: ignore
-
-            with open(file_path) as file:
-                content = tomlkit.load(file)
-
-        else:  # pragma: no cover
-            raise ImportError(
-                "No TOML provider found in the current environment. "
-                "Please install tomli using 'pip install tomli'. "
-                "Alternatively, run readme-ai using Python 3.11+."
-            )
-        return {key.lower(): val for key, val in content.items()}
+        pass
 
     @staticmethod
     def read_text(file_path: Union[str, Path]) -> str:
@@ -120,26 +93,22 @@ class FileHandler:
     @staticmethod
     def read_yaml(file_path: Union[str, Path]) -> dict[str, Any]:
         """Read the content of a YAML file."""
-        with open(file_path, encoding="utf-8") as file:
-            return yaml.safe_load(file)
+        pass
 
     @staticmethod
     def write_html(file_path: Union[str, Path], content: str) -> None:
         """Write the content to an HTML file."""
-        with open(file_path, "w", encoding="utf-8") as file:
-            file.write(content)
+        pass
 
     @staticmethod
     def write_json(file_path: Union[str, Path], content: dict[str, Any]) -> None:
         """Write the content to a JSON file."""
-        with open(file_path, "w", encoding="utf-8") as file:
-            json.dump(content, file, indent=4)
+        pass
 
     @staticmethod
     def write_markdown(file_path: Union[str, Path], content: str) -> None:
         """Write the content to a Markdown file."""
-        with open(file_path, "w", encoding="utf-8") as file:
-            file.write(content)
+        pass
 
     @staticmethod
     def write_toml(file_path: Union[str, Path], content: dict[str, Any]) -> None:
@@ -149,11 +118,9 @@ class FileHandler:
     @staticmethod
     def write_text(file_path: Union[str, Path], content: str) -> None:
         """Write the content to a TXT file."""
-        with open(file_path, "w", encoding="utf-8") as file:
-            file.write(content)
+        pass
 
     @staticmethod
     def write_yaml(file_path: Union[str, Path], content: dict[str, Any]) -> None:
         """Write the content to a YAML file."""
-        with open(file_path, "w", encoding="utf-8") as file:
-            yaml.safe_dump(content, file)
+        pass

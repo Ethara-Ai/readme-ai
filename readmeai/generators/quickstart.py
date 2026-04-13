@@ -32,14 +32,7 @@ class QuickStartBuilder:
 
     def _load_user_guides(self) -> dict:
         """Load the user guide templates from the config file."""
-        config_path = (
-            Path(__file__).parent.parent
-            / "config"
-            / "settings"
-            / self.config.files.quickstart_guides
-        )
-        with open(config_path, "rb") as f:
-            return tomllib.load(f)
+        pass
 
     def build(self) -> str:
         """Create the Installation, Usage, and Testing instructions."""
